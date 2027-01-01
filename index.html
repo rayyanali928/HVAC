@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Climate Co. — Precision HVAC Demo</title>
+  <meta name="description" content="Same-day AC diagnostics, load-sized installations, ductwork balancing, and commercial refrigeration across Metro Service Area." />
+  <link rel="canonical" href="https://mrayyanali.online/apex-climate-demo/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Apex Climate Co. — Residential &amp; Commercial HVAC" />
+  <meta property="og:description" content="Same-day AC diagnostics, load-sized installations, ductwork balancing, and commercial refrigeration across Metro Service Area." />
+  <meta property="og:image" content="./images/about.jpeg" />
+
+  <!-- GEO + AEO Entity & FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HVACBusiness",
+        "@id": "https://mrayyanali.online/apex-climate-demo/#business",
+        "name": "Apex Climate Co.",
+        "telephone": "+1-555-019-2834",
+        "email": "hello@example-apex-demo.invalid",
+        "openingHours": "Mo-Sa 08:00-18:00",
+        "areaServed": [
+          "North District",
+          "Westbrook",
+          "Harbor Point",
+          "Cedar Ridge",
+          "Oak Valley",
+          "Metro Corridor"
+        ],
+        "image": [
+          "./images/about.jpeg",
+          "./images/res-1.jpeg",
+          "./images/com-1.jpeg"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How fast can Apex Climate Co. diagnose a broken AC unit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Diagnostics are typically scheduled within a under-4-hour dispatch window during operating hours (Mon-Sat, 8:00 AM to 6:00 PM) with flat-rate repair options provided before work starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you handle both residential and commercial HVAC systems?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Residential work covers AC repair, condenser replacements, furnaces, evaporative conversions, and ductwork; commercial work covers rooftop RTUs, walk-in coolers, and tenant modifications."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Grotesk + Monospace pairing (falls back cleanly to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lenis smooth scroll baseline CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
+
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- ES Module Import Map for Three.js, Addons, GSAP, ScrollTrigger, and Lenis -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger/+esm",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.27/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fixed Full-Bleed WebGL Canvas Layer -->
+  <div class="scene-stage" aria-hidden="true">
+    <canvas id="scene-canvas"></canvas>
+    <div class="scene-vignette"></div>
+    <div class="scene-grain"></div>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="fallback-grid"></div>
+      <div class="fallback-mark">
+        <span class="fallback-title" data-config="heroWordmark">APEX CLIMATE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projected 3D Exploded-View Layer Labels (Synced by script.js) -->
+  <div class="callout-layer" id="callout-layer" aria-hidden="true">
+    <div class="callout" data-part="shroud">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">01</span>
+        <span class="callout-name">FAN SHROUD</span>
+      </span>
+    </div>
+    <div class="callout" data-part="blades">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">02</span>
+        <span class="callout-name">ROTATING BLADES</span>
+      </span>
+    </div>
+    <div class="callout" data-part="coil">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">03</span>
+        <span class="callout-name">COIL CORE</span>
+      </span>
+    </div>
+    <div class="callout" data-part="compressor">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">04</span>
+        <span class="callout-name">COMPRESSOR</span>
+      </span>
+    </div>
+    <div class="callout" data-part="panelFront">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">05</span>
+        <span class="callout-name">HOUSING PANELS</span>
+      </span>
+    </div>
+    <div class="callout" data-part="frame">
+      <span class="callout-dot"></span>
+      <span class="callout-line"></span>
+      <span class="callout-tag">
+        <span class="callout-idx">06</span>
+        <span class="callout-name">MOUNTING FRAME</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Fixed Minimal Floating Header -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand" id="brand-link" aria-label="Apex Climate Co. Home">
+      <!-- Inline SVG geometric dummy brand mark -->
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25" />
+        <path d="M14 6.5L20.5 18.5H7.5L14 6.5Z" stroke="#E65100" stroke-width="1.75" stroke-linejoin="round" />
+        <line x1="10.2" y1="15.2" x2="17.8" y2="15.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="14" cy="21" r="1.2" fill="#E65100" />
+      </svg>
+      <span class="brand-name" data-config="businessName">Apex Climate Co.</span>
+    </a>
+
+    <nav class="header-actions" aria-label="Primary actions">
+      <div class="nav-links">
+        <a href="#services" class="nav-link">SERVICES</a>
+        <a href="#specs" class="nav-link">SPECS</a>
+        <a href="#coverage" class="nav-link">COVERAGE</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#contact" class="nav-link">QUOTE</a>
+      </div>
+      <a href="tel:+15550192834" class="call-btn" data-config-href="phoneTel" aria-label="Call service line">
+        <!-- Inline SVG phone icon -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span data-config="displayPhone">(555) 019-2834</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Minimal Scroll Progress Rail -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Main Scroll Narrative & Lead-Gen Layer -->
+  <main class="scroll-content">
+    <!-- BEAT 01: Full-Bleed 3D Hero (100vw x 100vh) -->
+    <section class="hero-section" id="hero" aria-label="Showcase hero">
+      <div class="hero-hud">
+        <div class="hero-meta">
+          <span class="beat-index">01</span>
+          <span class="beat-divider">/</span>
+          <span class="beat-label">SYSTEM SHOWCASE</span>
+        </div>
+
+        <a href="#architecture" class="scroll-cue" aria-label="Scroll to explore">
+          <span class="scroll-cue-text">SCROLL</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <polyline points="19 12 12 19 5 12" />
+          </svg>
+        </a>
+
+        <div class="hero-spec">
+          <span class="status-dot"></span>
+          <span data-config="serviceArea">Metro Service Area</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 02: Orbit & Enclosure -->
+    <section class="story-beat" id="architecture" aria-label="Unit enclosure">
+      <div class="beat-frame beat-left">
+        <span class="beat-index">02 / ENCLOSURE</span>
+        <h2 class="beat-title">QUIET<br />AIRFLOW.</h2>
+      </div>
+    </section>
+
+    <!-- BEAT 03: Exploded Technical View & Reassembly Runway -->
+    <section class="exploded-section" id="exploded" aria-label="Exploded condenser view">
+      <div class="exploded-sticky">
+        <div class="beat-frame beat-left exploded-hud">
+          <span class="beat-index">03 / ANATOMY</span>
+          <h2 class="beat-title" id="exploded-title">EXPLODED<br />VIEW.</h2>
+          <div class="explode-meter" aria-hidden="true">
+            <span class="meter-label" id="meter-state">SEPARATING</span>
+            <div class="meter-track">
+              <div class="meter-bar" id="meter-bar"></div>
+            </div>
+            <span class="meter-pct" id="meter-pct">00%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAT 04: Reassembly Settlement -->
+    <section class="story-beat story-beat-short" id="reassembly" aria-label="Reassembled system">
+      <div class="beat-frame beat-right">
+        <span class="beat-index">04 / CALIBRATED</span>
+        <h2 class="beat-title">BUILT TO<br />RUN.</h2>
+      </div>
+    </section>
+
+    <!-- DARK LOW-KEY TECHNICAL STACK: Services, Specs, Coverage & Lead-Gen -->
+    <div class="content-band">
+      <div class="lead-scrim" aria-hidden="true"></div>
+
+      <!-- Services Grid with Residential / Commercial Toggle + 3-Image Placeholder Gallery -->
+      <section class="info-section" id="services" aria-label="HVAC services">
+        <div class="container">
+          <div class="services-header reveal-block">
+            <div class="section-head section-head-flush">
+              <span class="beat-index">05 / SERVICES</span>
+              <h2 class="section-title">SYSTEM<br />SCOPE.</h2>
+            </div>
+
+            <div class="service-tabs" role="tablist" aria-label="Service category">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                id="tab-residential"
+                role="tab"
+                aria-selected="true"
+                aria-controls="services-panel"
+                data-tab="residential"
+              >
+                <span>RESIDENTIAL</span>
+                <span class="tab-count">06</span>
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                id="tab-commercial"
+                role="tab"
+                aria-selected="false"
+                aria-controls="services-panel"
+                data-tab="commercial"
+              >
+                <span>COMMERCIAL</span>
+                <span class="tab-count">04</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="services-panel reveal-block"
+            id="services-panel"
+            role="tabpanel"
+            aria-labelledby="tab-residential"
+          >
+            <!-- Rendered dynamically from SERVICES_DATA in script.js -->
+            <div class="services-grid" id="services-grid"></div>
+
+            <!-- Compact 3-image blueprint-style placeholder gallery for active tab -->
+            <div class="tab-gallery-wrap">
+              <div class="tab-gallery-head">
+                <span class="gallery-label" id="gallery-label">RESIDENTIAL JOBSITE SLOTS // PLACEHOLDERS</span>
+                <span class="gallery-hint">SWAP VIA GALLERY_DATA</span>
+              </div>
+              <div class="tab-gallery" id="tab-gallery">
+                <div class="tab-gallery-panel is-active" data-gallery-panel="residential">
+                  <figure class="gallery-item">
+                    <img src="./images/res-1.jpeg" alt="Residential outdoor AC condenser on a level concrete pad with insulated refrigerant lines" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>RES-G1 // Outdoor Condenser Pad</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <img src="./images/res-2.jpeg" alt="Indoor residential furnace and vertical air handler with sheet metal plenum" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>RES-G2 // Indoor Air Handler</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <img src="./images/res-3.jpeg" alt="Insulated flexible and trunk ductwork routed through a residential attic" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>RES-G3 // Attic Duct Plenum</figcaption>
+                  </figure>
+                </div>
+
+                <div class="tab-gallery-panel" data-gallery-panel="commercial" hidden>
+                  <figure class="gallery-item">
+                    <img src="./images/com-1.jpeg" alt="Commercial rooftop HVAC package units mounted on elevated curbs" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>COM-G1 // Rooftop RTU Fleet</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <img src="./images/com-2.jpeg" alt="Commercial walk-in cooler enclosure with adjacent condensing rack" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>COM-G2 // Walk-In Cooler &amp; Rack</figcaption>
+                  </figure>
+                  <figure class="gallery-item">
+                    <img src="./images/com-3.jpeg" alt="Exposed galvanized spiral ductwork and ceiling diffusers in a commercial space" width="1200" height="750" loading="lazy" decoding="async" />
+                    <figcaption>COM-G3 // Commercial Spiral Ducts</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Angled Clip-Path Divider -->
+      <div class="angled-divider" aria-hidden="true"></div>
+
+      <!-- Technical Capabilities & Dispatch Specs -->
+      <section class="info-section info-section-angled" id="specs" aria-label="Technical capabilities and dispatch process">
+        <div class="container">
+          <div class="section-head reveal-block">
+            <span class="beat-index">06 / STANDARDS</span>
+            <h2 class="section-title">SPECS &amp;<br />DISPATCH.</h2>
+          </div>
+
+          <!-- Rendered dynamically as clickable cards from CAPABILITIES_DATA in script.js -->
+          <div class="specs-strip reveal-block" id="capabilities-grid"></div>
+
+          <div class="dispatch-block reveal-block" aria-label="How dispatch works">
+            <div class="dispatch-label">HOW DISPATCH WORKS</div>
+            <ol class="dispatch-steps">
+              <li class="dispatch-step">
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <strong>Log Request</strong>
+                  <span>Call or submit unit details online.</span>
+                </div>
+              </li>
+              <li class="dispatch-step">
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <strong>Diagnose &amp; Quote</strong>
+                  <span>Verified readings with flat pricing.</span>
+                </div>
+              </li>
+              <li class="dispatch-step">
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <strong>Execute &amp; Verify</strong>
+                  <span>Repair completed, cycled, and logged.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Zones & Coverage -->
+      <section class="info-section info-section-compact" id="coverage" aria-label="Service zones and coverage">
+        <div class="container">
+          <div class="coverage-card reveal-block">
+            <div class="coverage-head">
+              <div class="coverage-title-wrap">
+                <span class="beat-index">07 / COVERAGE</span>
+                <h2 class="coverage-title" data-config="serviceArea">Metro Service Area</h2>
+              </div>
+              <div class="coverage-status">
+                <span class="status-dot"></span>
+                <span>ACTIVE DISPATCH ZONES</span>
+              </div>
+            </div>
+
+            <ul class="zone-pills" aria-label="Placeholder service zones">
+              <li class="zone-pill">North District</li>
+              <li class="zone-pill">Westbrook</li>
+              <li class="zone-pill">Harbor Point</li>
+              <li class="zone-pill">Cedar Ridge</li>
+              <li class="zone-pill">Oak Valley</li>
+              <li class="zone-pill">Metro Corridor</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / "Get to Know Us" Section (right before Reviews) -->
+      <section class="info-section info-section-compact" id="about" aria-label="About our team">
+        <div class="container">
+          <div class="about-grid reveal-block">
+            <div class="about-copy">
+              <div class="about-eyebrow">
+                <span class="beat-index">08 / GET TO KNOW US</span>
+                <span class="years-badge">
+                  <strong data-config="yearsInBusiness">18+</strong>
+                  <span>YRS FIELD EXP</span>
+                </span>
+              </div>
+              <h2 class="about-title" data-config="aboutHeadline">Built on clean work &amp; straight answers.</h2>
+              <div class="about-paragraphs" id="about-paragraphs"></div>
+            </div>
+
+            <div class="blueprint-frame about-photo" id="about-photo">
+              <img
+                src="./images/about.jpeg"
+                alt="Apex Climate Co. technicians reviewing HVAC diagnostic scope beside a service van and outdoor condenser"
+                width="1200"
+                height="825"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AEO Quick Answers Section -->
+      <section class="info-section info-section-compact" id="faq" aria-label="Frequently asked questions">
+        <div class="container">
+          <div class="faq-card reveal-block">
+            <span class="beat-index">08B / QUICK ANSWERS</span>
+            <dl class="faq-list">
+              <div class="faq-item">
+                <dt>What is included in a standard AC diagnostic?</dt>
+                <dd>Amp-draw and capacitor testing, superheat/subcooling checks, drain inspection, and a written flat quote before any repair begins.</dd>
+              </div>
+              <div class="faq-item">
+                <dt>Which areas are covered for dispatch?</dt>
+                <dd>North District, Westbrook, Harbor Point, Cedar Ridge, Oak Valley, and Metro Corridor, Monday–Saturday from 8:00 AM to 6:00 PM.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews & Lead-Gen Quote Layer (Dummy / Placeholder Data Only) -->
+      <section class="lead-section" id="contact" aria-label="Reviews and quote request">
+        <div class="container">
+          <!-- 3 Short Dummy 5-Star Review Cards -->
+          <div class="reviews-grid reveal-block" aria-label="Placeholder customer reviews">
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-quote">“Clean install, zero mess, running whisper quiet.”</p>
+              <div class="review-meta">
+                <span>M. REYES</span>
+                <span>NORTH DISTRICT</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-quote">“On time, straight pricing, fixed same day.”</p>
+              <div class="review-meta">
+                <span>D. BROOKS</span>
+                <span>WESTBROOK</span>
+              </div>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#E65100" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              </div>
+              <p class="review-quote">“Sharp diagnostics. Replaced only what failed.”</p>
+              <div class="review-meta">
+                <span>S. PATEL</span>
+                <span>HARBOR POINT</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quote Form Panel -->
+          <div class="quote-panel reveal-block">
+            <div class="quote-intro">
+              <span class="beat-index">09 / DISPATCH</span>
+              <h2 class="quote-title">REQUEST<br />QUOTE.</h2>
+
+              <div class="direct-lines">
+                <a href="tel:+15550192834" class="direct-line" data-config-href="phoneTel">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span data-config="displayPhone">(555) 019-2834</span>
+                </a>
+                <div class="direct-line direct-static">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span data-config="hours">Mon-Sat 8:00 AM - 6:00 PM</span>
+                </div>
+                <a href="mailto:hello@example-apex-demo.invalid" class="direct-line" data-config-mailto="email">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span data-config="email">hello@example-apex-demo.invalid</span>
+                </a>
+              </div>
+            </div>
+
+            <!--
+              FORMSPREE SETUP:
+              Replace YOUR_FORM_ID in SITE_CONFIG.formspreeEndpoint at the top of script.js
+              (and optionally in the fallback action attribute below) with your live Formspree form ID.
+            -->
+            <form
+              id="quote-form"
+              class="quote-form"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              data-config-action="formspreeEndpoint"
+            >
+              <div class="field-row">
+                <div class="field">
+                  <label for="full-name">FULL NAME</label>
+                  <input id="full-name" name="full_name" type="text" placeholder="Jordan Vance" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="phone">PHONE</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(555) 010-0000" required autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="email">EMAIL</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.invalid" required autocomplete="email" />
+                </div>
+                <div class="field">
+                  <span class="field-label" id="service-label">SERVICE</span>
+                  <div class="custom-dropdown" id="service-dropdown">
+                    <input type="hidden" id="service-input" name="service" value="" />
+                    <button
+                      type="button"
+                      id="service-trigger"
+                      class="dropdown-trigger is-placeholder"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="service-listbox"
+                      aria-labelledby="service-label service-value"
+                    >
+                      <span id="service-value">Select service</span>
+                      <svg class="dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </button>
+                    <div
+                      id="service-listbox"
+                      class="dropdown-menu"
+                      role="listbox"
+                      aria-labelledby="service-label"
+                      tabindex="-1"
+                      data-lenis-prevent
+                      hidden
+                    >
+                      <!-- Populated dynamically from SERVICES_DATA in script.js -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="notes">NOTES</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Unit age, issue, or preferred window..."></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="submit-btn">
+                  <span>SEND REQUEST</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimal Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="footer-name" data-config="businessName">Apex Climate Co.</span>
+            <span class="footer-sep">·</span>
+            <span data-config="hours">Mon-Sat 8:00 AM - 6:00 PM</span>
+          </div>
+
+          <div class="footer-links">
+            <a href="tel:+15550192834" data-config-href="phoneTel" data-config="displayPhone">(555) 019-2834</a>
+            <span class="footer-sep">·</span>
+            <a href="mailto:hello@example-apex-demo.invalid" data-config-mailto="email" data-config="email">hello@example-apex-demo.invalid</a>
+          </div>
+
+          <div class="footer-credit">
+            <span data-config="creditText">Demo preview by Rayyan Ali</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Shared Glassmorphic Service / Capability Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" hidden aria-hidden="true">
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      tabindex="-1"
+      data-lenis-prevent
+    >
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="modal-badges">
+        <span class="modal-category" id="modal-category">RESIDENTIAL</span>
+        <span class="modal-tag" id="modal-tag">SAME-DAY</span>
+      </div>
+
+      <h3 class="modal-title" id="modal-title">Service Title</h3>
+      <p class="modal-overview" id="modal-overview"></p>
+
+      <div class="modal-grid">
+        <div class="modal-checklist-wrap">
+          <span class="modal-subhead">WHAT&rsquo;S INCLUDED</span>
+          <ul class="modal-checklist" id="modal-checklist"></ul>
+        </div>
+
+        <div class="blueprint-frame modal-photo" id="modal-photo"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="submit-btn modal-cta" id="modal-cta">
+          <span>REQUEST THIS SERVICE</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+        <button type="button" class="modal-cancel" id="modal-cancel">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
