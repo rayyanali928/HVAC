@@ -12,7 +12,7 @@ const SITE_CONFIG = {
   email: "hello@example-apex-demo.invalid",
   hours: "Mon-Sat 8:00 AM - 6:00 PM",
   serviceArea: "Metro Service Area",
-  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID", // Replace YOUR_FORM_ID with your Formspree ID
+  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
   creditText: "Demo preview by Rayyan Ali",
   yearsInBusiness: "18+",
   aboutHeadline: "Built on clean work & straight answers.",
@@ -26,8 +26,6 @@ const SITE_CONFIG = {
 /**
  * ============================================================================
  * CENTRALIZED SERVICE, GALLERY & CAPABILITY DATA
- * Edit titles, checklists, turnaround tags, or photoPath entries here.
- * Leave photoPath empty ("") to display the blueprint placeholder frame.
  * ============================================================================
  */
 const SERVICE_ICONS = {
@@ -382,7 +380,6 @@ function applySiteConfig() {
     }
   });
 
-  // Render About paragraphs dynamically from SITE_CONFIG.aboutText
   const aboutContainer = document.getElementById("about-paragraphs");
   if (aboutContainer && Array.isArray(SITE_CONFIG.aboutText)) {
     aboutContainer.innerHTML = SITE_CONFIG.aboutText
@@ -390,7 +387,6 @@ function applySiteConfig() {
       .join("");
   }
 
-  // Sync About <img> src with SITE_CONFIG.aboutPhotoPath if present
   const aboutImg = document.querySelector("#about-photo img");
   if (aboutImg && SITE_CONFIG.aboutPhotoPath) {
     aboutImg.src = SITE_CONFIG.aboutPhotoPath;
@@ -427,7 +423,6 @@ function renderBlueprintSlot(photoPath, label, caption) {
   `;
 }
 
-// Smooth-scroll bridge shared by anchor links, modal scroll lock, and CTA scroll
 const scrollBridge = {
   lenis: null,
   stop() {
@@ -464,7 +459,6 @@ function initServiceDropdown() {
 
   const checkSvg = `<svg class="dropdown-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>`;
 
-  // Build Residential + Commercial grouped options from SERVICES_DATA
   const allOptions = [];
   const fragments = [];
   [
@@ -725,7 +719,6 @@ function initModalAndCards() {
     }, 220);
   });
 
-  // Render Services Grid & 3-Slot Gallery for active tab
   const servicesGrid = document.getElementById("services-grid");
   const galleryGrid = document.getElementById("tab-gallery");
   const galleryLabel = document.getElementById("gallery-label");
@@ -734,7 +727,6 @@ function initModalAndCards() {
 
   const renderServicesTab = (tabKey) => {
     const items = SERVICES_DATA[tabKey] || [];
-    const gallery = GALLERY_DATA[tabKey] || [];
 
     tabBtns.forEach((btn) => {
       const active = btn.dataset.tab === tabKey;
@@ -783,7 +775,6 @@ function initModalAndCards() {
       });
     }
 
-    // Recalculate ScrollTrigger positions after tab height change
     ScrollTrigger.refresh();
   };
 
@@ -793,7 +784,42 @@ function initModalAndCards() {
     });
   });
 
-  // Render Clickable Capabilities / Skills Cards
+  if (galleryGrid) {
+    galleryGrid.querySelectorAll(".gallery-item").forEach((fig) => {
+      const openPhotoModal = () => {
+        const img = fig.querySelector("img");
+        const caption = fig.querySelector("figcaption")?.textContent?.trim() || "Jobsite Photo";
+        const isCommercial = Boolean(fig.closest('[data-gallery-panel="commercial"]'));
+
+        openModal(
+          {
+            title: caption,
+            category: isCommercial ? "Commercial Gallery" : "Residential Gallery",
+            tag: "JOBSITE PHOTO",
+            overview: img?.alt || "Reference HVAC installation photo from the active tab gallery.",
+            included: [
+              "Replaceable via ./images/ asset swap",
+              "Paired with service scope modal & quote prefill",
+              "Static zero-backend preview"
+            ],
+            photoLabel: caption,
+            photoPath: img?.getAttribute("src") || "",
+            formValue: isCommercial ? "Commercial HVAC Repairs" : "AC Repair & Diagnostics"
+          },
+          fig
+        );
+      };
+
+      fig.addEventListener("click", openPhotoModal);
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPhotoModal();
+        }
+      });
+    });
+  }
+
   const capGrid = document.getElementById("capabilities-grid");
   if (capGrid) {
     capGrid.innerHTML = CAPABILITIES_DATA.map(
@@ -835,7 +861,6 @@ function initQuoteForm() {
     const endpoint = SITE_CONFIG.formspreeEndpoint || "";
     const submitBtn = form.querySelector('button[type="submit"]');
 
-    // Guard placeholder ID so demo visitors see clear guidance instead of a 404 page
     if (!endpoint || endpoint.includes("YOUR_FORM_ID")) {
       statusEl.className = "form-status is-accent";
       statusEl.textContent =
@@ -886,7 +911,6 @@ function createBrushedMetalTextures(baseHex = "#2a313c") {
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle horizontal brushed streaks
   for (let i = 0; i < 1800; i++) {
     const y = Math.random() * size;
     const x = Math.random() * size;
@@ -898,7 +922,6 @@ function createBrushedMetalTextures(baseHex = "#2a313c") {
     ctx.fillRect(x, y, w, 1 + Math.random() * 0.8);
   }
 
-  // Subtle powder-coat micro-speckle
   const bumpCanvas = document.createElement("canvas");
   bumpCanvas.width = size;
   bumpCanvas.height = size;
@@ -932,7 +955,6 @@ function createCoilFinTextures() {
   ctx.fillStyle = "#2b323b";
   ctx.fillRect(0, 0, width, height);
 
-  // Fine horizontal aluminum micro-channel fins
   for (let y = 0; y < height; y += 4) {
     ctx.fillStyle = "#9aa6b2";
     ctx.fillRect(0, y, width, 1.9);
@@ -940,7 +962,6 @@ function createCoilFinTextures() {
     ctx.fillRect(0, y + 2, width, 1.2);
   }
 
-  // Subtle vertical copper tube shadows behind fins
   for (let x = 24; x < width; x += 64) {
     const grad = ctx.createLinearGradient(x - 10, 0, x + 10, 0);
     grad.addColorStop(0, "rgba(0,0,0,0)");
@@ -983,7 +1004,6 @@ function createFloorGridTexture() {
   ctx.fillStyle = "#0e1319";
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle architectural grid
   ctx.strokeStyle = "rgba(166, 182, 200, 0.08)";
   ctx.lineWidth = 1;
   const step = 64;
@@ -999,7 +1019,6 @@ function createFloorGridTexture() {
     ctx.stroke();
   }
 
-  // Concentric technical calibration rings centered under unit
   const cx = size / 2;
   const cy = size / 2;
   [120, 220, 340, 460].forEach((r, idx) => {
@@ -1011,7 +1030,6 @@ function createFloorGridTexture() {
     ctx.stroke();
   });
 
-  // Soft edge fade
   const grad = ctx.createRadialGradient(cx, cy, 120, cx, cy, 500);
   grad.addColorStop(0, "rgba(11, 15, 20, 0)");
   grad.addColorStop(1, "rgba(11, 15, 20, 1)");
@@ -1076,7 +1094,6 @@ function createSpatialTextTexture(text, options = {}) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
-  // Scale font down gracefully if a client supplies a longer business name
   let fontSize = parseFloat(font.match(/(\d+(?:\.\d+)?)px/)?.[1] || "120");
   const maxAllowed = width * 0.92;
   const measureTotal = (px) => {
@@ -1168,10 +1185,7 @@ function buildCondenserUnit(materials) {
     }
   };
 
-  // --- A. MOUNTING FRAME (base pan, rubber feet, skid rails, junction box) ---
   const frame = new THREE.Group();
-
-  // Heavy lower skid rails
   const railGeo = new THREE.BoxGeometry(2.04, 0.11, 0.22);
   [-0.78, 0.78].forEach((z) => {
     const rail = new THREE.Mesh(railGeo, materials.frameDark);
@@ -1181,7 +1195,6 @@ function buildCondenserUnit(materials) {
     frame.add(rail);
   });
 
-  // 4 ribbed rubber isolation pads
   const footGeo = new THREE.CylinderGeometry(0.11, 0.125, 0.07, 16);
   [
     [-0.84, -0.78],
@@ -1196,7 +1209,6 @@ function buildCondenserUnit(materials) {
     frame.add(foot);
   });
 
-  // Chamfered steel base pan
   const panShape = makeRoundedRectShape(2.02, 2.02, 0.11);
   const panGeo = new THREE.ExtrudeGeometry(panShape, {
     depth: 0.12,
@@ -1212,7 +1224,6 @@ function buildCondenserUnit(materials) {
   panMesh.receiveShadow = true;
   frame.add(panMesh);
 
-  // Orange accent perimeter rail strip on front edge
   const trimStrip = new THREE.Mesh(
     new THREE.BoxGeometry(1.52, 0.026, 0.02),
     materials.accent
@@ -1220,7 +1231,6 @@ function buildCondenserUnit(materials) {
   trimStrip.position.set(0, 0.24, 1.038);
   frame.add(trimStrip);
 
-  // 4 corner structural posts (short anchors on frame)
   const boltGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.05, 6);
   [
     [-0.88, -0.88],
@@ -1233,7 +1243,6 @@ function buildCondenserUnit(materials) {
     frame.add(bolt);
   });
 
-  // Rear electrical disconnect whip box
   const jBox = new THREE.Mesh(
     new THREE.BoxGeometry(0.32, 0.42, 0.18),
     materials.steelDark
@@ -1257,11 +1266,9 @@ function buildCondenserUnit(materials) {
     new THREE.Vector3(0.95, 0.2, 0.85)
   );
 
-  // --- B. COMPRESSOR BLOCK (scroll shell, dome cap, copper loops, valves) ---
   const compressor = new THREE.Group();
   compressor.position.set(0.04, 0.31, 0.06);
 
-  // Cast base flange
   const compFlange = new THREE.Mesh(
     new THREE.CylinderGeometry(0.46, 0.49, 0.06, 28),
     materials.castIron
@@ -1271,7 +1278,6 @@ function buildCondenserUnit(materials) {
   compFlange.receiveShadow = true;
   compressor.add(compFlange);
 
-  // Main cylindrical scroll compressor body
   const bodyMesh = new THREE.Mesh(
     new THREE.CylinderGeometry(0.36, 0.38, 0.92, 32),
     materials.compressorEnamel
@@ -1281,7 +1287,6 @@ function buildCondenserUnit(materials) {
   bodyMesh.receiveShadow = true;
   compressor.add(bodyMesh);
 
-  // Domed top cap
   const domeMesh = new THREE.Mesh(
     new THREE.SphereGeometry(0.36, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
     materials.compressorEnamel
@@ -1291,7 +1296,6 @@ function buildCondenserUnit(materials) {
   domeMesh.castShadow = true;
   compressor.add(domeMesh);
 
-  // Acoustic wrap ribs
   [0.28, 0.54, 0.78].forEach((y) => {
     const rib = new THREE.Mesh(
       new THREE.TorusGeometry(0.378, 0.018, 10, 32),
@@ -1302,7 +1306,6 @@ function buildCondenserUnit(materials) {
     compressor.add(rib);
   });
 
-  // Orange industrial nameplate band on front of compressor
   const compBadge = new THREE.Mesh(
     new THREE.BoxGeometry(0.28, 0.14, 0.02),
     materials.accent
@@ -1310,7 +1313,6 @@ function buildCondenserUnit(materials) {
   compBadge.position.set(0, 0.65, 0.375);
   compressor.add(compBadge);
 
-  // Dual copper refrigerant loops (discharge + suction)
   const dischargeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0.14, 1.15, 0.02),
     new THREE.Vector3(0.16, 1.38, -0.05),
@@ -1338,7 +1340,6 @@ function buildCondenserUnit(materials) {
   suctionTube.castShadow = true;
   compressor.add(suctionTube);
 
-  // Service accumulator cylinder beside compressor
   const accum = new THREE.Mesh(
     new THREE.CylinderGeometry(0.14, 0.14, 0.64, 24),
     materials.steelBright
@@ -1354,7 +1355,6 @@ function buildCondenserUnit(materials) {
   accumCap.position.set(-0.48, 0.7, 0.2);
   compressor.add(accumCap);
 
-  // Terminal junction cap on compressor side
   const termBox = new THREE.Mesh(
     new THREE.BoxGeometry(0.18, 0.22, 0.14),
     materials.castIron
@@ -1362,7 +1362,6 @@ function buildCondenserUnit(materials) {
   termBox.position.set(0.35, 0.44, 0.18);
   compressor.add(termBox);
 
-  // Brass service valve stems
   const valveGeo = new THREE.CylinderGeometry(0.028, 0.032, 0.14, 12);
   [0.24, 0.42].forEach((x) => {
     const valve = new THREE.Mesh(valveGeo, materials.brass);
@@ -1377,14 +1376,12 @@ function buildCondenserUnit(materials) {
     new THREE.Vector3(-0.34, 0.92, 0.18)
   );
 
-  // --- C. COIL CORE (wrap-around 3-sided aluminum fin bank + copper U-bends) ---
   const coil = new THREE.Group();
   coil.position.set(0, 0.31, 0);
 
   const finHeight = 1.62;
   const finThick = 0.095;
 
-  // Back fin wall
   const coilBack = new THREE.Mesh(
     new THREE.BoxGeometry(1.52, finHeight, finThick),
     materials.coilFins
@@ -1394,7 +1391,6 @@ function buildCondenserUnit(materials) {
   coilBack.receiveShadow = true;
   coil.add(coilBack);
 
-  // Left fin wall
   const coilLeft = new THREE.Mesh(
     new THREE.BoxGeometry(finThick, finHeight, 1.32),
     materials.coilFins
@@ -1404,7 +1400,6 @@ function buildCondenserUnit(materials) {
   coilLeft.receiveShadow = true;
   coil.add(coilLeft);
 
-  // Right fin wall
   const coilRight = new THREE.Mesh(
     new THREE.BoxGeometry(finThick, finHeight, 1.32),
     materials.coilFins
@@ -1414,7 +1409,6 @@ function buildCondenserUnit(materials) {
   coilRight.receiveShadow = true;
   coil.add(coilRight);
 
-  // Top & bottom aluminum collar caps
   const capBack = new THREE.Mesh(
     new THREE.BoxGeometry(1.56, 0.045, 0.13),
     materials.steelBright
@@ -1430,7 +1424,6 @@ function buildCondenserUnit(materials) {
     capSide.position.set(x, finHeight + 0.06, -0.05);
     coil.add(capSide);
 
-    // Copper vertical manifold pipes at front coil ends
     const manifold = new THREE.Mesh(
       new THREE.CylinderGeometry(0.032, 0.032, finHeight + 0.08, 12),
       materials.copper
@@ -1439,7 +1432,6 @@ function buildCondenserUnit(materials) {
     coil.add(manifold);
   });
 
-  // Stacked copper U-bend end headers along right-front tube sheet
   const uBendGeo = new THREE.TorusGeometry(0.048, 0.015, 8, 16, Math.PI);
   for (let i = 0; i < 11; i++) {
     const y = 0.22 + i * 0.135;
@@ -1456,7 +1448,6 @@ function buildCondenserUnit(materials) {
     coil.add(bendR);
   }
 
-  // Interior subtle orange heat-exchanger tie bars
   const tieGeo = new THREE.BoxGeometry(1.58, 0.03, 0.03);
   [0.5, 1.2].forEach((y) => {
     const bar = new THREE.Mesh(tieGeo, materials.accent);
@@ -1471,7 +1462,6 @@ function buildCondenserUnit(materials) {
     new THREE.Vector3(-0.74, 1.38, -0.68)
   );
 
-  // --- D. HOUSING PANELS (4 modular panels exploding outward along normals) ---
   const panelH = 1.84;
   const panelY = 1.22;
 
@@ -1488,11 +1478,9 @@ function buildCondenserUnit(materials) {
     return group;
   };
 
-  // Front Panel (+Z)
   const panelFront = new THREE.Group();
   panelFront.position.set(0, panelY, 0.96);
 
-  // Outer perimeter frame
   const fTop = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.14, 0.06), materials.steelDark);
   fTop.position.y = panelH / 2 - 0.07;
   const fBot = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.56, 0.06), materials.steelDark);
@@ -1507,10 +1495,8 @@ function buildCondenserUnit(materials) {
     panelFront.add(m);
   });
 
-  // Recessed front louver intake
   panelFront.add(buildLouverStack(1.66, 12, -0.26, 0.095));
 
-  // Center vertical structural mullion
   const fMullion = new THREE.Mesh(
     new THREE.BoxGeometry(0.05, 1.15, 0.075),
     materials.steelDark
@@ -1518,7 +1504,6 @@ function buildCondenserUnit(materials) {
   fMullion.position.set(0, 0.26, 0.012);
   panelFront.add(fMullion);
 
-  // Industrial nameplate badge on lower service apron
   const badgeWordmark = getHeroWordmark(SITE_CONFIG.businessName).slice(0, 12);
   const badgeMat = new THREE.MeshStandardMaterial({
     map: createBadgeTexture(badgeWordmark || "APEX", "SERIES-09 // DEMO"),
@@ -1529,7 +1514,6 @@ function buildCondenserUnit(materials) {
   frontBadge.position.set(-0.46, -0.64, 0.036);
   panelFront.add(frontBadge);
 
-  // Subtle recessed LED status indicator + orange accent rule
   const ledMesh = new THREE.Mesh(
     new THREE.SphereGeometry(0.02, 12, 12),
     new THREE.MeshBasicMaterial({ color: "#FF6A1A" })
@@ -1544,7 +1528,6 @@ function buildCondenserUnit(materials) {
   frontAccentBar.position.set(0.49, -0.64, 0.034);
   panelFront.add(frontAccentBar);
 
-  // Corner hex fasteners
   const screwGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.02, 6);
   screwGeo.rotateX(Math.PI / 2);
   [
@@ -1565,7 +1548,6 @@ function buildCondenserUnit(materials) {
     new THREE.Vector3(0.86, -0.1, 0.08)
   );
 
-  // Left Louvered Panel (-X)
   const panelLeft = new THREE.Group();
   panelLeft.position.set(-0.96, panelY, 0);
   panelLeft.rotation.y = -Math.PI / 2;
@@ -1587,7 +1569,6 @@ function buildCondenserUnit(materials) {
 
   registerPart("panelLeft", panelLeft, new THREE.Vector3(-1.42, 0, 0));
 
-  // Right Service Access Panel (+X)
   const panelRight = new THREE.Group();
   panelRight.position.set(0.96, panelY, 0);
   panelRight.rotation.y = Math.PI / 2;
@@ -1600,7 +1581,6 @@ function buildCondenserUnit(materials) {
   rBody.receiveShadow = true;
   panelRight.add(rBody);
 
-  // Embossed service door outline & orange latch
   const rSeam = new THREE.Mesh(
     new THREE.BoxGeometry(1.26, 1.38, 0.016),
     materials.frameDark
@@ -1615,7 +1595,6 @@ function buildCondenserUnit(materials) {
   rLatch.position.set(0.56, 0.05, 0.042);
   panelRight.add(rLatch);
 
-  // Landscape service spec stencil plate (matches 512x192 texture ratio)
   const rPlate = new THREE.Mesh(
     new THREE.BoxGeometry(0.62, 0.23, 0.016),
     new THREE.MeshStandardMaterial({
@@ -1629,7 +1608,6 @@ function buildCondenserUnit(materials) {
 
   registerPart("panelRight", panelRight, new THREE.Vector3(1.42, 0, 0));
 
-  // Rear Guard Panel (-Z)
   const panelRear = new THREE.Group();
   panelRear.position.set(0, panelY, -0.96);
   panelRear.rotation.y = Math.PI;
@@ -1651,14 +1629,12 @@ function buildCondenserUnit(materials) {
 
   registerPart("panelRear", panelRear, new THREE.Vector3(0, 0, -1.62));
 
-  // --- E. ROTATING FAN BLADES (motor hub, spider mounts, 5 pitched airfoil blades) ---
   const blades = new THREE.Group();
   blades.position.set(0, 2.02, 0);
 
   const rotorSpinGroup = new THREE.Group();
   blades.add(rotorSpinGroup);
 
-  // Motor housing suspended inside shroud
   const motorBody = new THREE.Mesh(
     new THREE.CylinderGeometry(0.22, 0.22, 0.26, 28),
     materials.castIron
@@ -1667,7 +1643,6 @@ function buildCondenserUnit(materials) {
   motorBody.castShadow = true;
   blades.add(motorBody);
 
-  // 4 stationary spider support struts
   for (let i = 0; i < 4; i++) {
     const strut = new THREE.Mesh(
       new THREE.BoxGeometry(1.26, 0.028, 0.042),
@@ -1678,7 +1653,6 @@ function buildCondenserUnit(materials) {
     blades.add(strut);
   }
 
-  // Spinning machined hub + nose cap
   const hub = new THREE.Mesh(
     new THREE.CylinderGeometry(0.17, 0.19, 0.11, 24),
     materials.steelBright
@@ -1693,7 +1667,6 @@ function buildCondenserUnit(materials) {
   noseCap.position.y = 0.075;
   rotorSpinGroup.add(noseCap);
 
-  // Swept airfoil blade shape
   const bladeShape = new THREE.Shape();
   bladeShape.moveTo(0.12, -0.055);
   bladeShape.quadraticCurveTo(0.45, -0.11, 0.72, -0.06);
@@ -1715,7 +1688,7 @@ function buildCondenserUnit(materials) {
     pivot.rotation.y = (i * Math.PI * 2) / 5;
 
     const blade = new THREE.Mesh(bladeGeo, materials.bladeMetal);
-    blade.rotation.x = 0.44; // realistic ~25° aerodynamic pitch
+    blade.rotation.x = 0.44;
     blade.position.y = 0.01;
     blade.castShadow = true;
     blade.receiveShadow = true;
@@ -1731,7 +1704,6 @@ function buildCondenserUnit(materials) {
     new THREE.Vector3(-0.68, 0.06, 0.15)
   );
 
-  // --- F. FAN SHROUD & WIRE SAFETY GRILLE (extruded deck + bellmouth + grille) ---
   const shroud = new THREE.Group();
   shroud.position.set(0, 2.18, 0);
 
@@ -1755,7 +1727,6 @@ function buildCondenserUnit(materials) {
   deckMesh.receiveShadow = true;
   shroud.add(deckMesh);
 
-  // Bellmouth lip collar
   const collar = new THREE.Mesh(
     new THREE.TorusGeometry(0.79, 0.042, 16, 48),
     materials.steelBright
@@ -1765,7 +1736,6 @@ function buildCondenserUnit(materials) {
   collar.castShadow = true;
   shroud.add(collar);
 
-  // Signature anodized orange accent ring
   const accentRing = new THREE.Mesh(
     new THREE.TorusGeometry(0.845, 0.016, 10, 56),
     materials.accent
@@ -1774,7 +1744,6 @@ function buildCondenserUnit(materials) {
   accentRing.position.y = 0.092;
   shroud.add(accentRing);
 
-  // Concentric wire safety grille rings
   [0.2, 0.36, 0.52, 0.68].forEach((r) => {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(r, 0.01, 8, 48),
@@ -1785,7 +1754,6 @@ function buildCondenserUnit(materials) {
     shroud.add(ring);
   });
 
-  // Radial grille spokes
   const spokeGeo = new THREE.CylinderGeometry(0.009, 0.009, 1.56, 8);
   spokeGeo.rotateZ(Math.PI / 2);
   for (let i = 0; i < 4; i++) {
@@ -1795,7 +1763,6 @@ function buildCondenserUnit(materials) {
     shroud.add(spoke);
   }
 
-  // Center grille medallion
   const medallion = new THREE.Mesh(
     new THREE.CylinderGeometry(0.11, 0.12, 0.025, 24),
     materials.frameDark
@@ -1811,7 +1778,6 @@ function buildCondenserUnit(materials) {
   medRing.position.y = 0.146;
   shroud.add(medRing);
 
-  // 8 perimeter top hex bolts
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4 + Math.PI / 8;
     const b = new THREE.Mesh(
@@ -1858,7 +1824,6 @@ function initScene() {
     return;
   }
 
-  // Cap pixelRatio strictly at 1.5 for smooth playback on integrated graphics
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1871,7 +1836,6 @@ function initScene() {
   scene.background = new THREE.Color(0x0b0f14);
   scene.fog = new THREE.FogExp2(0x0b0f14, 0.052);
 
-  // Subtle procedural studio environment for metallic steel reflections
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
@@ -1884,7 +1848,6 @@ function initScene() {
     80
   );
 
-  // --- Lighting Rig ---
   const hemi = new THREE.HemisphereLight(0xaec6df, 0x10141a, 0.55);
   scene.add(hemi);
 
@@ -1902,22 +1865,18 @@ function initScene() {
   keyLight.shadow.bias = -0.0005;
   scene.add(keyLight);
 
-  // Warm industrial rim light picking out chamfered steel silhouettes
   const rimLight = new THREE.DirectionalLight(0xff8c42, 1.45);
   rimLight.position.set(-6.5, 4.8, -5.5);
   scene.add(rimLight);
 
-  // Cool side edge fill
   const fillLight = new THREE.DirectionalLight(0x6e8fb0, 0.72);
   fillLight.position.set(-5.2, 2.4, 4.2);
   scene.add(fillLight);
 
-  // Subtle interior orange cavity light that blooms gently as the unit explodes
   const coreLight = new THREE.PointLight(0xe65100, 0.35, 5.5, 1.8);
   coreLight.position.set(0, 1.25, 0.15);
   scene.add(coreLight);
 
-  // --- Shared PBR Hardware Materials ---
   const brushedDark = createBrushedMetalTextures("#2c3440");
   const brushedBright = createBrushedMetalTextures("#8d9aa8");
   const coilTex = createCoilFinTextures();
@@ -1993,7 +1952,6 @@ function initScene() {
     })
   };
 
-  // --- Studio Floor (circular mesh + matte fade so horizon melts seamlessly into #0B0F14) ---
   const floorTex = createFloorGridTexture();
   const floorMesh = new THREE.Mesh(
     new THREE.CircleGeometry(18, 64),
@@ -2008,7 +1966,6 @@ function initScene() {
   floorMesh.receiveShadow = true;
   scene.add(floorMesh);
 
-  // Subtle architectural background pillars (softly defocused by BokehPass)
   const bgGroup = new THREE.Group();
   const pillarMat = new THREE.MeshStandardMaterial({
     color: 0x161d26,
@@ -2027,7 +1984,6 @@ function initScene() {
     bgGroup.add(col);
   });
 
-  // Subtle distant orange beacon strip for rich bokeh highlight
   const bgStrip = new THREE.Mesh(
     new THREE.BoxGeometry(0.08, 3.8, 0.08),
     new THREE.MeshBasicMaterial({ color: "#E65100" })
@@ -2044,7 +2000,6 @@ function initScene() {
 
   scene.add(bgGroup);
 
-  // Floating atmospheric dust motes spanning foreground & background depths
   const moteCount = 160;
   const motePositions = new Float32Array(moteCount * 3);
   for (let i = 0; i < moteCount; i++) {
@@ -2067,11 +2022,9 @@ function initScene() {
   );
   scene.add(dustPoints);
 
-  // --- Condenser Unit ---
   const { unitRoot, parts, rotorSpinGroup, calloutAnchors } = buildCondenserUnit(materials);
   scene.add(unitRoot);
 
-  // --- Spatial Typography INSIDE the 3D Scene ---
   const spatialTextMeshes = [];
   const mainTitleText = getHeroWordmark(SITE_CONFIG.businessName);
 
@@ -2092,12 +2045,10 @@ function initScene() {
     new THREE.PlaneGeometry(9.6, 2.05),
     mainTextMat
   );
-  // Centered cleanly behind the unit so shroud/blades & exploded parts pass in front of and behind it
   mainTextPlane.position.set(0, 2.48, -1.18);
   scene.add(mainTextPlane);
   spatialTextMeshes.push(mainTextPlane);
 
-  // Redraw high-res spatial typography once web fonts finish loading
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       mainTextMat.map.dispose();
@@ -2112,7 +2063,6 @@ function initScene() {
     });
   }
 
-  // --- Post-Processing Pipeline: EffectComposer + BokehPass + OutputPass ---
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
@@ -2123,9 +2073,6 @@ function initScene() {
     maxblur: 0.0042
   });
 
-  // Hide transparent spatial text quads ONLY during BokehPass depth pre-pass
-  // (readBuffer already holds the color render with proper 3D occlusion).
-  // This prevents flat rectangular depth halos around transparent text planes.
   const originalBokehRender = bokehPass.render.bind(bokehPass);
   bokehPass.render = function (rendererInst, writeBuffer, readBuffer, deltaTime, maskActive) {
     const savedVis = spatialTextMeshes.map((m) => m.visible);
@@ -2141,7 +2088,6 @@ function initScene() {
   composer.addPass(bokehPass);
   composer.addPass(new OutputPass());
 
-  // --- Scroll Camera Rig State ---
   const isNarrow = () => window.innerWidth < 680;
   const radiusScale = () => (isNarrow() ? 1.32 : 1.0);
 
@@ -2156,7 +2102,6 @@ function initScene() {
     textFade: 1.0
   };
 
-  // --- Smooth Scrolling via Lenis synced to GSAP ScrollTrigger ---
   const lenis = new Lenis({
     lerp: 0.085,
     smoothWheel: true,
@@ -2175,7 +2120,6 @@ function initScene() {
   });
   gsap.ticker.lagSmoothing(0);
 
-  // Smooth anchor scrolling inside Lenis
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
       const targetId = anchor.getAttribute("href");
@@ -2188,7 +2132,6 @@ function initScene() {
     });
   });
 
-  // --- Master ScrollTrigger Timelines ---
   const header = document.getElementById("site-header");
   const progressFill = document.getElementById("progress-fill");
   const meterBar = document.getElementById("meter-bar");
@@ -2209,7 +2152,6 @@ function initScene() {
     }
   });
 
-  // Beat 01 -> 02: Orbit & gentle zoom toward side louver intake
   gsap.to(rig, {
     camAngle: 1.08,
     camRadius: 5.85,
@@ -2224,7 +2166,6 @@ function initScene() {
     }
   });
 
-  // Beat 03: Exploded View — separate outward, hold open for labels, then reassemble cleanly
   const explodeTl = gsap.timeline({
     scrollTrigger: {
       trigger: "#exploded",
@@ -2235,7 +2176,6 @@ function initScene() {
   });
 
   explodeTl
-    // Separate outward
     .to(rig, {
       explode: 1.0,
       camAngle: -0.66,
@@ -2249,7 +2189,6 @@ function initScene() {
       ease: "power2.inOut",
       immediateRender: false
     })
-    // Hold open while subtly orbiting across technical anatomy
     .to(rig, {
       explode: 1.0,
       camAngle: -0.24,
@@ -2260,7 +2199,6 @@ function initScene() {
       ease: "none",
       immediateRender: false
     })
-    // Clean reassembly
     .to(rig, {
       explode: 0.0,
       camAngle: 0.28,
@@ -2274,7 +2212,6 @@ function initScene() {
       immediateRender: false
     });
 
-  // Beat 04 -> 05 (Services / Specs / Coverage / Lead-Gen): Calm wide pullback behind dark glass stack
   gsap.to(rig, {
     camAngle: -0.2,
     camRadius: 7.45,
@@ -2291,7 +2228,6 @@ function initScene() {
     }
   });
 
-  // Subtle low-key reveal for lead-gen blocks
   gsap.utils.toArray(".reveal-block").forEach((block) => {
     gsap.fromTo(
       block,
@@ -2310,7 +2246,6 @@ function initScene() {
     );
   });
 
-  // --- Callout Elements Map ---
   const calloutEls = {};
   document.querySelectorAll(".callout[data-part]").forEach((el) => {
     calloutEls[el.dataset.part] = el;
@@ -2320,7 +2255,6 @@ function initScene() {
   const lookTarget = new THREE.Vector3();
   const clock = new THREE.Clock();
 
-  // Gentle pointer parallax on hero (desktop only)
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener(
     "pointermove",
@@ -2331,7 +2265,6 @@ function initScene() {
     { passive: true }
   );
 
-  // --- Resize Handler ---
   const handleResize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -2349,7 +2282,6 @@ function initScene() {
   };
   window.addEventListener("resize", handleResize);
 
-  // --- Render Loop ---
   let prevExplode = 0;
 
   function renderFrame() {
@@ -2357,20 +2289,16 @@ function initScene() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const elapsed = clock.elapsedTime;
 
-    // Smooth pointer drift
     pointer.x += (pointer.tx - pointer.x) * 0.045;
     pointer.y += (pointer.ty - pointer.y) * 0.045;
 
-    // Decay scroll velocity for tactile blade spin boost
     scrollVelocity *= 0.92;
     const baseSpin = prefersReducedMotion ? 0.35 : 2.1;
     rotorSpinGroup.rotation.y += (baseSpin + scrollVelocity * 0.22) * dt;
 
-    // Subtle floating dust drift
     dustPoints.rotation.y = elapsed * 0.015;
     dustPoints.position.y = Math.sin(elapsed * 0.25) * 0.12;
 
-    // Apply exploded-view separation along each part's outward normal
     const exp = rig.explode;
     Object.values(parts).forEach((group) => {
       const base = group.userData.basePos;
@@ -2382,10 +2310,8 @@ function initScene() {
       );
     });
 
-    // Warm internal cavity light grows slightly when opened
     coreLight.intensity = 0.35 + exp * 3.8;
 
-    // Sync HUD exploded meter
     if (meterBar && meterPct && meterState) {
       const pct = Math.round(exp * 100);
       meterBar.style.transform = `scaleX(${exp.toFixed(3)})`;
@@ -2400,10 +2326,8 @@ function initScene() {
     }
     prevExplode = exp;
 
-    // Smooth spatial text atmospheric opacity
     mainTextMat.opacity = rig.textFade;
 
-    // Update orbital camera rig + gentle pointer parallax
     const parallaxX = prefersReducedMotion ? 0 : pointer.x * 0.08;
     const parallaxY = prefersReducedMotion ? 0 : -pointer.y * 0.14;
     const angle = rig.camAngle + parallaxX;
@@ -2417,16 +2341,13 @@ function initScene() {
     );
     camera.lookAt(lookTarget);
 
-    // Keep BokehPass focus locked dynamically on the focal condenser unit
     if (bokehPass.uniforms?.focus) {
       bokehPass.uniforms.focus.value = camera.position.distanceTo(lookTarget);
     }
 
-    // Update 3D world matrices before projecting callout pins
     unitRoot.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
 
-    // Project minimal layer callouts cleanly when unit is exploded
     const calloutAlpha = THREE.MathUtils.clamp((exp - 0.34) / 0.32, 0, 1);
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -2443,7 +2364,6 @@ function initScene() {
       projVec.copy(anchor.local).applyMatrix4(anchor.group.matrixWorld);
       projVec.project(camera);
 
-      // Hide if behind camera
       if (projVec.z > 1) {
         el.style.opacity = "0";
         return;
@@ -2462,7 +2382,6 @@ function initScene() {
       }
     });
 
-    // Render scene through EffectComposer + BokehPass + OutputPass
     composer.render();
   }
 

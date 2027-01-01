@@ -203,7 +203,6 @@ textarea {
   letter-spacing: 0.12em;
 }
 
-/* Flip label to the left of the anchor dot when positioned on left side */
 .callout.is-left {
   flex-direction: row-reverse;
 }
@@ -302,7 +301,6 @@ textarea {
   transform: translateY(-1px);
 }
 
-/* Minimal vertical scroll progress rail */
 .progress-rail {
   position: fixed;
   top: 50%;
@@ -334,7 +332,6 @@ textarea {
   z-index: 5;
 }
 
-/* Beat 01: Full-Bleed Hero */
 .hero-section {
   width: 100%;
   min-height: 100vh;
@@ -405,7 +402,6 @@ textarea {
   50% { transform: translateY(4px); opacity: 1; }
 }
 
-/* Beat 02 & 04 */
 .story-beat {
   min-height: 110vh;
   display: flex;
@@ -441,7 +437,6 @@ textarea {
   text-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
 }
 
-/* Beat 03: Exploded View Runway */
 .exploded-section {
   position: relative;
   height: 240vh;
@@ -544,7 +539,6 @@ textarea {
   color: var(--ink);
 }
 
-/* Services Header + Residential / Commercial Toggle */
 .services-header {
   display: flex;
   flex-wrap: wrap;
@@ -599,7 +593,6 @@ textarea {
   opacity: 0.78;
 }
 
-/* Services Grid (clickable cards) */
 .services-panel {
   display: flex;
   flex-direction: column;
@@ -703,7 +696,6 @@ textarea {
   transform: translateX(2px);
 }
 
-/* Blueprint-Style Placeholder Gallery (3 slots per tab) */
 .tab-gallery-wrap {
   padding-top: 1.35rem;
   border-top: 1px solid var(--steel-line);
@@ -732,9 +724,8 @@ textarea {
 }
 
 .tab-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  display: block;
+  width: 100%;
 }
 
 .blueprint-frame {
@@ -796,7 +787,6 @@ textarea {
   color: var(--steel-muted);
 }
 
-/* Subtle Angled Section Divider (clip-path) */
 .angled-divider {
   position: relative;
   z-index: 1;
@@ -815,7 +805,6 @@ textarea {
   border-bottom: 1px solid var(--steel-line);
 }
 
-/* Technical Capabilities 4-Column Clickable Spec Strip */
 .specs-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -873,7 +862,6 @@ textarea {
   color: var(--steel-muted);
 }
 
-/* About / "Get to Know Us" Section */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
@@ -944,7 +932,6 @@ textarea {
   aspect-ratio: 16 / 11;
 }
 
-/* How Dispatch Works 3-Step Row */
 .dispatch-block {
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);
@@ -1006,7 +993,6 @@ textarea {
   line-height: 1.4;
 }
 
-/* Service Zones & Coverage Card */
 .coverage-card {
   display: flex;
   flex-direction: column;
@@ -1100,7 +1086,6 @@ textarea {
   margin: 0 auto;
 }
 
-/* Review Cards */
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1150,7 +1135,6 @@ textarea {
   color: var(--steel-muted);
 }
 
-/* Quote Form Panel */
 .quote-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
@@ -1251,10 +1235,6 @@ a.direct-line:hover {
   box-shadow: 0 0 0 2px rgba(230, 81, 0, 0.2);
 }
 
-/* ==========================================================================
-   Custom Accessible Service Dropdown
-   ========================================================================== */
-
 .custom-dropdown {
   position: relative;
   width: 100%;
@@ -1316,7 +1296,7 @@ a.direct-line:hover {
   left: 0;
   right: 0;
   top: calc(100% + 6px);
-  z-index: 15; /* Strictly below sticky header (z-index: 20) */
+  z-index: 15;
   max-height: 296px;
   overflow-y: auto;
   padding: 0.4rem;
@@ -1476,7 +1456,6 @@ a.direct-line:hover {
   color: #7ee2b8;
 }
 
-/* Minimal Footer */
 .site-footer {
   position: relative;
   z-index: 1;
@@ -1522,7 +1501,6 @@ a.direct-line:hover {
   color: var(--steel-line-strong);
 }
 
-/* Subtle reveal helper (driven by GSAP ScrollTrigger) */
 .reveal-block {
   will-change: transform, opacity;
 }
@@ -1725,7 +1703,6 @@ body.modal-open {
   color: var(--ink);
 }
 
-/* Subtle highlight pulse when modal CTA auto-selects a service */
 @keyframes fieldPulse {
   0% { box-shadow: 0 0 0 0 rgba(230, 81, 0, 0.55); border-color: var(--accent); }
   100% { box-shadow: 0 0 0 8px rgba(230, 81, 0, 0); border-color: var(--steel-line-strong); }
@@ -1877,6 +1854,7 @@ body.modal-open {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  width: 100%;
 }
 
 .tab-gallery-panel[hidden] {
@@ -1885,10 +1863,21 @@ body.modal-open {
 
 .gallery-item {
   margin: 0;
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--steel-line-strong);
   border-radius: var(--radius);
   overflow: hidden;
   background: #0e141c;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .gallery-item img {
@@ -1906,6 +1895,11 @@ body.modal-open {
   color: var(--ink-soft);
 }
 
+@media (max-width: 680px) {
+  .tab-gallery-panel {
+    grid-template-columns: 1fr;
+  }
+}
 .faq-card {
   padding: 1.5rem 1.6rem;
   border: 1px solid var(--steel-line);
@@ -1928,10 +1922,4 @@ body.modal-open {
   margin: 0.3rem 0 0;
   color: var(--ink-soft);
   line-height: 1.55;
-}
-
-@media (max-width: 680px) {
-  .tab-gallery-panel {
-    grid-template-columns: 1fr;
-  }
 }

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apex Climate Co. — Precision HVAC Demo</title>
   <meta name="description" content="Same-day AC diagnostics, load-sized installations, ductwork balancing, and commercial refrigeration across Metro Service Area." />
-  <link rel="canonical" href="https://rayyanali928.github.io/HVAC/" />
+  <link rel="canonical" href="https://mrayyanali.online/apex-climate-demo/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Apex Climate Co. — Residential &amp; Commercial HVAC" />
   <meta property="og:description" content="Same-day AC diagnostics, load-sized installations, ductwork balancing, and commercial refrigeration across Metro Service Area." />
-  <meta property="og:image" content="https://rayyanali928.github.io/HVAC/images/about.jpeg" />
+  <meta property="og:image" content="./images/about.jpeg" />
 
   <!-- GEO + AEO Entity & FAQ Schema -->
   <script type="application/ld+json">
@@ -161,7 +161,6 @@
   <!-- Fixed Minimal Floating Header -->
   <header class="site-header" id="site-header">
     <a href="#hero" class="brand" id="brand-link" aria-label="Apex Climate Co. Home">
-      <!-- Inline SVG geometric dummy brand mark -->
       <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25" />
         <path d="M14 6.5L20.5 18.5H7.5L14 6.5Z" stroke="#E65100" stroke-width="1.75" stroke-linejoin="round" />
@@ -180,7 +179,6 @@
         <a href="#contact" class="nav-link">QUOTE</a>
       </div>
       <a href="tel:+15550192834" class="call-btn" data-config-href="phoneTel" aria-label="Call service line">
-        <!-- Inline SVG phone icon -->
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>
@@ -196,7 +194,6 @@
 
   <!-- Main Scroll Narrative & Lead-Gen Layer -->
   <main class="scroll-content">
-    <!-- BEAT 01: Full-Bleed 3D Hero (100vw x 100vh) -->
     <section class="hero-section" id="hero" aria-label="Showcase hero">
       <div class="hero-hud">
         <div class="hero-meta">
@@ -220,7 +217,6 @@
       </div>
     </section>
 
-    <!-- BEAT 02: Orbit & Enclosure -->
     <section class="story-beat" id="architecture" aria-label="Unit enclosure">
       <div class="beat-frame beat-left">
         <span class="beat-index">02 / ENCLOSURE</span>
@@ -228,7 +224,6 @@
       </div>
     </section>
 
-    <!-- BEAT 03: Exploded Technical View & Reassembly Runway -->
     <section class="exploded-section" id="exploded" aria-label="Exploded condenser view">
       <div class="exploded-sticky">
         <div class="beat-frame beat-left exploded-hud">
@@ -245,7 +240,6 @@
       </div>
     </section>
 
-    <!-- BEAT 04: Reassembly Settlement -->
     <section class="story-beat story-beat-short" id="reassembly" aria-label="Reassembled system">
       <div class="beat-frame beat-right">
         <span class="beat-index">04 / CALIBRATED</span>
@@ -253,11 +247,9 @@
       </div>
     </section>
 
-    <!-- DARK LOW-KEY TECHNICAL STACK: Services, Specs, Coverage & Lead-Gen -->
     <div class="content-band">
       <div class="lead-scrim" aria-hidden="true"></div>
 
-      <!-- Services Grid with Residential / Commercial Toggle + 3-Image Placeholder Gallery -->
       <section class="info-section" id="services" aria-label="HVAC services">
         <div class="container">
           <div class="services-header reveal-block">
@@ -300,10 +292,8 @@
             role="tabpanel"
             aria-labelledby="tab-residential"
           >
-            <!-- Rendered dynamically from SERVICES_DATA in script.js -->
             <div class="services-grid" id="services-grid"></div>
 
-            <!-- Compact 3-image blueprint-style placeholder gallery for active tab -->
             <div class="tab-gallery-wrap">
               <div class="tab-gallery-head">
                 <span class="gallery-label" id="gallery-label">RESIDENTIAL JOBSITE SLOTS // PLACEHOLDERS</span>
@@ -311,30 +301,30 @@
               </div>
               <div class="tab-gallery" id="tab-gallery">
                 <div class="tab-gallery-panel is-active" data-gallery-panel="residential">
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/res-1.jpeg" alt="Residential outdoor AC condenser on a level concrete pad with insulated refrigerant lines" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>RES-G1 // Outdoor Condenser Pad</figcaption>
                   </figure>
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/res-2.jpeg" alt="Indoor residential furnace and vertical air handler with sheet metal plenum" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>RES-G2 // Indoor Air Handler</figcaption>
                   </figure>
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/res-3.jpeg" alt="Insulated flexible and trunk ductwork routed through a residential attic" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>RES-G3 // Attic Duct Plenum</figcaption>
                   </figure>
                 </div>
 
                 <div class="tab-gallery-panel" data-gallery-panel="commercial" hidden>
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/com-1.jpeg" alt="Commercial rooftop HVAC package units mounted on elevated curbs" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>COM-G1 // Rooftop RTU Fleet</figcaption>
                   </figure>
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/com-2.jpeg" alt="Commercial walk-in cooler enclosure with adjacent condensing rack" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>COM-G2 // Walk-In Cooler &amp; Rack</figcaption>
                   </figure>
-                  <figure class="gallery-item">
+                  <figure class="gallery-item" data-gallery-photo tabindex="0">
                     <img src="./images/com-3.jpeg" alt="Exposed galvanized spiral ductwork and ceiling diffusers in a commercial space" width="1200" height="750" loading="lazy" decoding="async" />
                     <figcaption>COM-G3 // Commercial Spiral Ducts</figcaption>
                   </figure>
@@ -345,10 +335,8 @@
         </div>
       </section>
 
-      <!-- Subtle Angled Clip-Path Divider -->
       <div class="angled-divider" aria-hidden="true"></div>
 
-      <!-- Technical Capabilities & Dispatch Specs -->
       <section class="info-section info-section-angled" id="specs" aria-label="Technical capabilities and dispatch process">
         <div class="container">
           <div class="section-head reveal-block">
@@ -356,7 +344,6 @@
             <h2 class="section-title">SPECS &amp;<br />DISPATCH.</h2>
           </div>
 
-          <!-- Rendered dynamically as clickable cards from CAPABILITIES_DATA in script.js -->
           <div class="specs-strip reveal-block" id="capabilities-grid"></div>
 
           <div class="dispatch-block reveal-block" aria-label="How dispatch works">
@@ -388,7 +375,6 @@
         </div>
       </section>
 
-      <!-- Service Zones & Coverage -->
       <section class="info-section info-section-compact" id="coverage" aria-label="Service zones and coverage">
         <div class="container">
           <div class="coverage-card reveal-block">
@@ -415,7 +401,6 @@
         </div>
       </section>
 
-      <!-- About / "Get to Know Us" Section (right before Reviews) -->
       <section class="info-section info-section-compact" id="about" aria-label="About our team">
         <div class="container">
           <div class="about-grid reveal-block">
@@ -445,7 +430,6 @@
         </div>
       </section>
 
-      <!-- AEO Quick Answers Section -->
       <section class="info-section info-section-compact" id="faq" aria-label="Frequently asked questions">
         <div class="container">
           <div class="faq-card reveal-block">
@@ -464,10 +448,8 @@
         </div>
       </section>
 
-      <!-- Reviews & Lead-Gen Quote Layer (Dummy / Placeholder Data Only) -->
       <section class="lead-section" id="contact" aria-label="Reviews and quote request">
         <div class="container">
-          <!-- 3 Short Dummy 5-Star Review Cards -->
           <div class="reviews-grid reveal-block" aria-label="Placeholder customer reviews">
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">
@@ -515,7 +497,6 @@
             </article>
           </div>
 
-          <!-- Quote Form Panel -->
           <div class="quote-panel reveal-block">
             <div class="quote-intro">
               <span class="beat-index">09 / DISPATCH</span>
@@ -545,11 +526,6 @@
               </div>
             </div>
 
-            <!--
-              FORMSPREE SETUP:
-              Replace YOUR_FORM_ID in SITE_CONFIG.formspreeEndpoint at the top of script.js
-              (and optionally in the fallback action attribute below) with your live Formspree form ID.
-            -->
             <form
               id="quote-form"
               class="quote-form"
@@ -599,9 +575,7 @@
                       tabindex="-1"
                       data-lenis-prevent
                       hidden
-                    >
-                      <!-- Populated dynamically from SERVICES_DATA in script.js -->
-                    </div>
+                    ></div>
                   </div>
                 </div>
               </div>
@@ -626,7 +600,6 @@
         </div>
       </section>
 
-      <!-- Minimal Footer -->
       <footer class="site-footer">
         <div class="container footer-inner">
           <div class="footer-brand">
@@ -649,7 +622,6 @@
     </div>
   </main>
 
-  <!-- Shared Glassmorphic Service / Capability Detail Modal -->
   <div class="modal-backdrop" id="detail-modal" hidden aria-hidden="true">
     <div
       class="modal-dialog"
